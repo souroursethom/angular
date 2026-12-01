@@ -1,0 +1,23 @@
+@if (conference(); as selected) {
+  <section class="details-card" aria-labelledby="conference-details-title">
+    <h2 id="conference-details-title">Détails de la conférence</h2>
+    <p><strong>Titre :</strong> {{ selected.title }}</p>
+    <p><strong>Description :</strong> {{ selected.description }}</p>
+    <p><strong>Lieu :</strong> {{ selected.place }}</p>
+    <p><strong>Date :</strong> {{ selected.date | date:'dd/MM/yyyy' }}</p>
+    <p><strong>Places disponibles :</strong> {{ remainingPlaces(selected) }}</p>
+
+    <button
+      type="button"
+      class="details-button"
+      [disabled]="remainingPlaces(selected) === 0"
+      (click)="requestRegistration(selected)"
+    >
+      {{ remainingPlaces(selected) === 0 ? 'Complet' : "S'inscrire" }}
+    </button>
+  </section>
+} @else {
+  <p class="details-empty" role="status">
+    Sélectionnez une conférence pour afficher ses détails.
+  </p>
+}

@@ -1,0 +1,46 @@
+.details-card {
+  margin-top: 28px;
+  padding: 24px;
+  border-left: 5px solid #7c3aed;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+}
+
+.details-card h2 {
+  margin-top: 0;
+  color: #173b65;
+}
+
+.details-card p {
+  color: #444;
+  line-height: 1.6;
+}
+
+.details-button {
+  border: 0;
+  border-radius: 6px;
+  padding: 12px 20px;
+  background: #173b65;
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.details-button:focus-visible {
+  outline: 3px solid #7c3aed;
+  outline-offset: 3px;
+}
+
+.details-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.8;
+}
+
+.details-empty {
+  margin-top: 28px;
+  padding: 18px;
+  border: 1px dashed #ccc;
+  border-radius: 8px;
+  color: #666;
+}

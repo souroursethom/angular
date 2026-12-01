@@ -16,9 +16,21 @@
 
     @for (conference of filteredConferences; track conference.id) {
 
-      <div class="conference-card">
+      <article
+        class="conference-card"
+        [class.selected]="selectedConferenceId === conference.id"
+      >
 
-        <h3>{{ conference.title | uppercase }}</h3>
+        <h3>
+          <button
+            type="button"
+            class="conference-title"
+            [attr.aria-expanded]="selectedConferenceId === conference.id"
+            (click)="toggleDetails(conference)"
+          >
+            {{ conference.title | uppercase }}
+          </button>
+        </h3>
 
         <p>{{ conference.description }}</p>
 
@@ -38,6 +50,7 @@
         </p>
 
         <button
+          type="button"
           [class]="getButtonColor(conference)"
           [disabled]="getPlacesRestantes(conference) === 0"
           (click)="inscrire(conference)">
@@ -50,7 +63,7 @@
 
         </button>
 
-      </div>
+      </article>
 
     } @empty {
 
@@ -59,5 +72,10 @@
     }
 
   </div>
+
+  <app-conference-details
+    [conference]="selectedConference"
+    (registrationRequested)="inscrire($event)"
+  ></app-conference-details>
 
 </section>

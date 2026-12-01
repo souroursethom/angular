@@ -3,17 +3,19 @@ import { Component } from '@angular/core';
 import { DatePipe, UpperCasePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Conference } from '../../models/conference';
+import { ConferenceDetails } from '../conference-details/conference-details';
 
 @Component({
   selector: 'app-conference-list',
   standalone: true,
-  imports: [DatePipe, UpperCasePipe, FormsModule],
+  imports: [DatePipe, UpperCasePipe, FormsModule, ConferenceDetails],
   templateUrl: './conference-list.html',
   styleUrl: './conference-list.css'
 })
 export class ConferenceList {
 
   searchTitle: string = '';
+  selectedConferenceId: number | null = null;
 
   conferences: Conference[] = [
     {
@@ -69,7 +71,18 @@ export class ConferenceList {
 
   // Calculer les places restantes
   getPlacesRestantes(conference: Conference): number {
-    return conference.maxParticipants - conference.nbParticipants;
+    return Math.max(0, conference.maxParticipants - conference.nbParticipants);
+  }
+
+  get selectedConference(): Conference | null {
+    return this.conferences.find(
+      conference => conference.id === this.selectedConferenceId
+    ) ?? null;
+  }
+
+  toggleDetails(conference: Conference): void {
+    this.selectedConferenceId =
+      this.selectedConferenceId === conference.id ? null : conference.id;
   }
 
   // Déterminer la couleur du bouton

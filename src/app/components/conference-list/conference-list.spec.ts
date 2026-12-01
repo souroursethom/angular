@@ -19,4 +19,26 @@ describe('ConferenceList', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('shows selected conference details and registers from the details panel', () => {
+    const conference = component.conferences[0];
+    const participantsBeforeRegistration = conference.nbParticipants;
+
+    fixture.nativeElement
+      .querySelector('.conference-title')
+      .click();
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.textContent).toContain(conference.description);
+
+    fixture.nativeElement
+      .querySelector('.details-button')
+      .click();
+    fixture.detectChanges();
+
+    expect(conference.nbParticipants).toBe(participantsBeforeRegistration + 1);
+    expect(fixture.nativeElement.textContent).toContain(
+      String(conference.maxParticipants - conference.nbParticipants)
+    );
+  });
 });

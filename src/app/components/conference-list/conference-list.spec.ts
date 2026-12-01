@@ -41,4 +41,26 @@ describe('ConferenceList', () => {
       String(conference.maxParticipants - conference.nbParticipants)
     );
   });
+
+  it('switches conferences from anywhere on the card and closes the details', () => {
+    const cards = fixture.nativeElement.querySelectorAll('.conference-card');
+
+    cards[2].querySelector('p').click();
+    fixture.detectChanges();
+    expect(component.selectedConferenceId).toBe(3);
+
+    cards[0].querySelector('p').click();
+    fixture.detectChanges();
+    expect(component.selectedConferenceId).toBe(1);
+    expect(fixture.nativeElement.textContent).toContain(
+      component.conferences[0].description
+    );
+
+    fixture.nativeElement.querySelector('.close-button').click();
+    fixture.detectChanges();
+    expect(component.selectedConferenceId).toBeNull();
+    expect(fixture.nativeElement.textContent).toContain(
+      'Sélectionnez une conférence pour afficher ses détails'
+    );
+  });
 });

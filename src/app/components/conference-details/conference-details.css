@@ -12,6 +12,29 @@
   color: #173b65;
 }
 
+.details-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.close-button {
+  flex: 0 0 auto;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 8px 12px;
+  background: #fff;
+  color: #173b65;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.close-button:focus-visible {
+  outline: 3px solid #7c3aed;
+  outline-offset: 3px;
+}
+
 .details-card p {
   color: #444;
   line-height: 1.6;
@@ -43,4 +66,11 @@
   border: 1px dashed #ccc;
   border-radius: 8px;
   color: #666;
+}
+
+@media (max-width: 480px) {
+  .details-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
 }

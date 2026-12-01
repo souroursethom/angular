@@ -85,6 +85,10 @@ export class ConferenceList {
       this.selectedConferenceId === conference.id ? null : conference.id;
   }
 
+  clearSelection(): void {
+    this.selectedConferenceId = null;
+  }
+
   // Déterminer la couleur du bouton
   getButtonColor(conference: Conference): string {
 

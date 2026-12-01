@@ -12,6 +12,7 @@ import { Conference } from '../../models/conference';
 export class ConferenceDetails {
   readonly conference = input<Conference | null>(null);
   readonly registrationRequested = output<Conference>();
+  readonly closeRequested = output<void>();
 
   remainingPlaces(conference: Conference): number {
     return Math.max(0, conference.maxParticipants - conference.nbParticipants);
@@ -21,5 +22,9 @@ export class ConferenceDetails {
     if (this.remainingPlaces(conference) > 0) {
       this.registrationRequested.emit(conference);
     }
+  }
+
+  closeDetails(): void {
+    this.closeRequested.emit();
   }
 }

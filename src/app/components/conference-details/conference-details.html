@@ -1,6 +1,11 @@
 @if (conference(); as selected) {
   <section class="details-card" aria-labelledby="conference-details-title">
-    <h2 id="conference-details-title">Détails de la conférence</h2>
+    <div class="details-heading">
+      <h2 id="conference-details-title">Détails de la conférence</h2>
+      <button type="button" class="close-button" (click)="closeDetails()">
+        Fermer les détails
+      </button>
+    </div>
     <p><strong>Titre :</strong> {{ selected.title }}</p>
     <p><strong>Description :</strong> {{ selected.description }}</p>
     <p><strong>Lieu :</strong> {{ selected.place }}</p>

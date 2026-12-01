@@ -19,13 +19,18 @@
 
   <div class="conference-grid">
     @for (conference of filteredConferences; track conference.id) {
-      <article class="conference-card">
+      <article class="conference-card" [class.selected]="selectedConference?.id === conference.id">
         @let remaining = remainingPlaces(conference);
-        <details>
-          <summary>{{ conference.title | uppercase }}</summary>
-          <p>{{ conference.description }}</p>
-          <p>Participants : {{ conference.nbParticipants }} / {{ conference.maxParticipants }}</p>
-        </details>
+        <h3>
+          <button
+            type="button"
+            class="conference-title"
+            [attr.aria-pressed]="selectedConference?.id === conference.id"
+            (click)="selectConference(conference)"
+          >
+            {{ conference.title | uppercase }}
+          </button>
+        </h3>
         <p><strong>Date :</strong> {{ conference.date | date: 'dd/MM/yyyy' }}</p>
         <p><strong>Lieu :</strong> {{ conference.place }}</p>
         <p><strong>Places restantes :</strong> {{ remaining }}</p>
@@ -50,10 +55,11 @@
       }
     }
   </div>
-  <app-conf-details
-    [msgPere]="msg"
-    (msgFils)="showData($event)"
-  ></app-conf-details>
+ <app-conf-details
+  [conference]="selectedConference"
+  (inscription)="register($event)"
+></app-conf-details>
 </section>
+
 
 

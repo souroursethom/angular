@@ -1,2 +1,27 @@
-<p>Msg reçu depuis Père : {{ msgPere() }}</p>
-<button type="button" (click)="sendData()">Send</button>
+<section class="details-card" aria-labelledby="conference-details-title" aria-live="polite">
+  <span class="details-icon" aria-hidden="true">🎤</span>
+
+  <div class="details-body">
+    <h2 id="conference-details-title">Détail de la conférence</h2>
+
+    @if (conference(); as conf) {
+      <p class="selection-message">Conférence sélectionnée depuis la liste.</p>
+      <p><strong>Titre :</strong> {{ conf.title }}</p>
+      <p><strong>Description :</strong> {{ conf.description }}</p>
+      <p><strong>Lieu :</strong> {{ conf.place }}</p>
+      <p><strong>Date :</strong> {{ conf.date | date: 'yyyy-MM-dd' }}</p>
+      <p><strong>Places disponibles :</strong> {{ conf.maxParticipants - conf.nbParticipants }}</p>
+
+      <button
+        type="button"
+        class="details-register"
+        [disabled]="conf.nbParticipants >= conf.maxParticipants"
+        (click)="register()"
+      >
+        S’inscrire
+      </button>
+    } @else {
+      <p>Sélectionnez une conférence dans la liste pour afficher ses détails.</p>
+    }
+  </div>
+</section>

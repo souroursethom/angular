@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { Confservice } from '../../Services/confservice';
 
 @Component({
   selector: 'app-navigation',
@@ -8,6 +9,8 @@ import { RouterLink } from '@angular/router';
   styleUrl: './navigation.css',
 })
 export class Navigation {
+  protected readonly service = inject(Confservice);
+
   protected readonly links = [
     { label: 'Accueil', fragment: 'accueil' },
     { label: 'Profil', fragment: 'profil' },

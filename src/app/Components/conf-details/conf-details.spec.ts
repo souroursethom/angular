@@ -13,7 +13,7 @@ describe('ConfDetails', () => {
 
     fixture = TestBed.createComponent(ConfDetails);
     component = fixture.componentInstance;
-    fixture.componentRef.setInput('msgPere', 'Bnjr');
+    fixture.componentRef.setInput('conference', null);
     await fixture.whenStable();
   });
 
@@ -21,5 +21,6 @@ describe('ConfDetails', () => {
     expect(component).toBeTruthy();
   });
 });
+
 
 

@@ -117,3 +117,27 @@ p {
   margin: 20px 0;
 }
 
+
+.conference-title {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #173b67;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.conference-title:focus-visible {
+  outline: 2px solid #173b67;
+  outline-offset: 4px;
+}
+
+.conference-card.selected {
+  border-color: #7c3aed;
+  box-shadow: 0 3px 12px rgb(124 58 237 / 15%);
+}
+
+.conference-card h3 {
+  margin-top: 0;
+}

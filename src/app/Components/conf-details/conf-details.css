@@ -1,4 +1,71 @@
 :host {
   display: block;
-  margin-top: 20px;
+  margin-top: 28px;
+}
+
+.details-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  padding: 28px;
+  border-left: 6px solid #7c3aed;
+  border-radius: 16px;
+  background: white;
+  box-shadow: 0 5px 20px rgb(0 0 0 / 8%);
+}
+
+.details-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #f2eafd;
+  font-size: 30px;
+}
+
+.details-body {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+h2 {
+  margin: 0 0 18px;
+  color: #173b67;
+}
+
+p {
+  margin: 22px 0;
+}
+
+.selection-message {
+  display: inline-block;
+  margin: 0 0 12px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #eef7ff;
+  color: #285b7d;
+  font-weight: bold;
+}
+
+.details-register {
+  padding: 12px 22px;
+  border: 0;
+  border-radius: 9px;
+  background: #173b67;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.details-register:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 520px) {
+  .details-card {
+    flex-direction: column;
+    padding: 20px;
+  }
 }

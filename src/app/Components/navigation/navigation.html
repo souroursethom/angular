@@ -1,5 +1,14 @@
 <nav class="navbar" aria-label="Navigation principale">
-  @for (link of links; track link.fragment) {
-    <a routerLink="/" [fragment]="link.fragment">{{ link.label }}</a>
-  }
+ <!-- @for (link of links; track link.fragment) {
+    <a routerLink="/" [fragment]="link.fragment">
+      {{ link.label }}
+      @if (link.fragment === 'conferences') {
+        <span>({{ service.size() }})</span>
+      }
+    </a>
+  }-->
+  <a routerLink="conflist">Conferences</a>
+   <a routerLink="/amis">Amis</a>
+    <a routerLink="/profil">Profil</a>
+  <a routerLink="/notifications">Notifications</a>
 </nav>

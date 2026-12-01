@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Confservice } from '../../Services/confservice';
+import { Component, inject } from '@angular/core';
 import { ConfDetails } from '../conf-details/conf-details';
 import { DatePipe, NgClass, UpperCasePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -13,43 +14,16 @@ import { Conference } from '../../Model/conference';
 export class ConferenceList {
   protected readonly today = new Date();
 
-  protected readonly msg = 'Bnjr';
+  protected selectedConference: Conference | null = null;
 
-  protected showData(message: string): void {
-    window.alert(message);
+  protected selectConference(conference: Conference): void {
+    this.selectedConference = conference;
   }
 
   protected searchTitle = '';
 
-  protected conferences: Conference[] = [
-    {
-      id: 1,
-      title: 'Angular 21 Conference',
-      description: 'Découverte des nouveautés d’Angular 21.',
-      date: '2027-11-15',
-      place: 'Tunis',
-      maxParticipants: 40,
-      nbParticipants: 15,
-    },
-    {
-      id: 2,
-      title: 'Signals Workshop',
-      description: 'Atelier pratique sur les signaux Angular.',
-      date: '2027-11-30',
-      place: 'Ariana',
-      maxParticipants: 20,
-      nbParticipants: 14,
-    },
-    {
-      id: 3,
-      title: 'Web Conference',
-      description: 'Présentation des technologies du Web.',
-      date: '2027-11-20',
-      place: 'Sousse',
-      maxParticipants: 30,
-      nbParticipants: 30,
-    },
-  ];
+  private readonly service = inject(Confservice);
+  protected readonly conferences: Conference[] = this.service.listConfs;
 
   protected get filteredConferences(): Conference[] {
     const query = this.searchTitle.trim().toLowerCase();
@@ -74,5 +48,9 @@ export class ConferenceList {
     }
   }
 }
+
+
+
+
 
 

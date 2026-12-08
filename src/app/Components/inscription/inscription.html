@@ -1,0 +1,18 @@
+<p>inscription works!</p>
+<h1>conf id : {{ x() }}</h1>
+
+<form [formGroup]="confirmForm">
+  <label>First name</label>
+  <input type="text" formControlName="Fn">
+  <br>
+
+  <label>Last name</label>
+  <input type="text" formControlName="ln">
+  <br>
+
+  <label>Email</label>
+  <input type="email" formControlName="Email">
+  <br>
+
+  <button type="submit">Submit</button>
+</form>

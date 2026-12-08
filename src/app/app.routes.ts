@@ -7,9 +7,14 @@ import { ErrorPage } from './Components/error-page/error-page';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'conflist', pathMatch: 'full' },
-  { path: 'conflist', component: ConferenceList },
+  { path: 'conflist', component: ConferenceList ,
+    children : [{ path: 'inscription/:x', loadComponent : () => import('./Components/inscription/inscription').then(m=>m.Inscription)}]
+      
+   
+  },
   { path: 'profil', component: Profile },
   { path: 'notifications', component: Notifications },
   { path: 'amis', component: Friends },
-  { path: '**', component: ErrorPage },
+  
+  { path: '**', component: ErrorPage }
 ];

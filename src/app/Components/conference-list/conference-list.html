@@ -43,13 +43,14 @@
           }"
           [disabled]="remaining === 0"
           (click)="register(conference)"
+          [routerLink]="['inscription', conference.id]"
         >
           S’inscrire
         </button>
       </article>
     } @empty {
       @if (conferences.length === 0) {
-        <p>Aucune conférence n’est enregistrée.</p>
+        <p>Aucune conférence n'est enregistrée.</p>
       } @else {
         <p>Aucune conférence à venir ne correspond à votre recherche.</p>
       }
@@ -59,6 +60,7 @@
   [conference]="selectedConference"
   (inscription)="register($event)"
 ></app-conf-details>
+<router-outlet></router-outlet>
 </section>
 
 
